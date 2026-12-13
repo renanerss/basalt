@@ -4,6 +4,7 @@ dist/
 test-results/
 playwright-report/
 Design/
+itch-io/
 *.log
 .DS_Store
 Thumbs.db

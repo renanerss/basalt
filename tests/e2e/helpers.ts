@@ -16,9 +16,12 @@ export async function temporaryCanvas(document: CanvasDocument = createEmptyCanv
   await writeFile(path, encodeCanvas(document))
   const executablePath = process.env.CANVAS_TEST_EXECUTABLE
   const resolvedElectron = executablePath ?? (require('electron') as string)
+  const ciGpuSwitches = process.env.CI
+    ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+    : []
   const launch = (file: string | null = path, switches: string[] = []) => electron.launch({
     executablePath: resolvedElectron,
-    args: [...(executablePath ? [] : [resolve('out/main/index.js')]), '--user-data-dir=' + profile, ...switches, ...(file ? [file] : [])],
+    args: [...(executablePath ? [] : [resolve('out/main/index.js')]), '--user-data-dir=' + profile, ...ciGpuSwitches, ...switches, ...(file ? [file] : [])],
   })
   return { dir, path, launch, dispose: () => rm(dir, { recursive: true, force: true }) }
 }

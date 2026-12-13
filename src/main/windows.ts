@@ -28,6 +28,7 @@ export function makeWindow(): BrowserWindow {
     height: 900,
     minWidth: 660,
     minHeight: 470,
+    enableLargerThanScreen: Boolean(process.env.CI),
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#e3e0ca',

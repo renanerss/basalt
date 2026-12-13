@@ -24,7 +24,7 @@
                     "typecheck":  "tsc --noEmit",
                     "test:unit":  "vitest run tests/unit",
                     "test:e2e":  "playwright test --project=e2e",
-                    "dist:win":  "npm run build \u0026\u0026 electron-builder --win nsis --x64"
+                    "dist:win":  "npm run build \u0026\u0026 electron-builder --win nsis zip --x64"
                 },
     "dependencies":  {
                          "jsonc-parser":  "3.3.1",

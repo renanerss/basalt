@@ -5,8 +5,13 @@ files:
   - out/**
   - build/icon.ico
   - package.json
+extraFiles:
+  - from: build/itch.toml
+    to: .itch.toml
 win:
-  target: nsis
+  target:
+    - nsis
+    - zip
   icon: build/icon.ico
 nsis:
   perMachine: true
