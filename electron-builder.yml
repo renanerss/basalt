@@ -1,0 +1,18 @@
+appId: br.com.basalt.desktop
+directories:
+  output: dist
+files:
+  - out/**
+  - build/icon.ico
+  - package.json
+win:
+  target: nsis
+  icon: build/icon.ico
+nsis:
+  perMachine: true
+fileAssociations:
+  - ext: cnv
+    name: Basalt
+    description: Documento Basalt
+    icon: build/icon.ico
+publish: null

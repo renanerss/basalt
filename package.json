@@ -1,0 +1,55 @@
+{
+    "name":  "basalt",
+    "productName":  "Basalt",
+    "version":  "0.1.0",
+    "private":  true,
+    "license":  "MIT",
+    "author":  "renanerss",
+    "description":  "Basalt — Offline infinite canvas editor for Windows",
+    "homepage":  "https://renanerss.github.io/basalt/",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/renanerss/basalt.git"
+                   },
+    "bugs":  {
+                 "url":  "https://github.com/renanerss/basalt/issues"
+             },
+    "main":  "out/main/index.js",
+    "engines":  {
+                    "node":  "\u003e=24 \u003c25"
+                },
+    "scripts":  {
+                    "dev":  "electron-vite dev",
+                    "build":  "electron-vite build",
+                    "typecheck":  "tsc --noEmit",
+                    "test:unit":  "vitest run tests/unit",
+                    "test:e2e":  "playwright test --project=e2e",
+                    "dist:win":  "npm run build \u0026\u0026 electron-builder --win nsis --x64"
+                },
+    "dependencies":  {
+                         "jsonc-parser":  "3.3.1",
+                         "pixi.js":  "8.23.0",
+                         "rbush":  "4.0.1",
+                         "react":  "^19.2.0",
+                         "react-dom":  "^19.2.0"
+                     },
+    "devDependencies":  {
+                            "@playwright/test":  "^1.57.0",
+                            "@types/node":  "^24.0.0",
+                            "@types/rbush":  "4.0.0",
+                            "@types/react":  "^19.2.0",
+                            "@types/react-dom":  "^19.2.0",
+                            "@vitejs/plugin-react":  "^5.1.0",
+                            "electron":  "45.6.2",
+                            "electron-builder":  "26.18.1",
+                            "electron-vite":  "^5.0.0",
+                            "typescript":  "^5.9.3",
+                            "vite":  "^7.3.0",
+                            "vitest":  "^4.0.0"
+                        },
+    "allowScripts":  {
+                         "esbuild@0.25.12":  true,
+                         "esbuild@0.28.2":  true,
+                         "electron-winstaller@5.4.0":  true
+                     }
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basalt — Canvas infinito offline para Windows</title>
+  <meta name="description" content="Editor desktop offline de canvas infinito para Windows. Notas, formas, conectores, desenho livre, frames e múltiplos Kanbans em arquivos .cnv abertos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Basalt — Canvas Offline" />
+  <meta property="og:description" content="Canvas infinito 100% local para Windows. Notas, formas, setas, desenho livre e quadros Kanban em arquivos .cnv legíveis." />
+  <meta property="og:url" content="https://renanerss.github.io/basalt/" />
+  <meta property="og:image" content="https://renanerss.github.io/basalt/assets/showcase.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Basalt — Canvas Offline" />
+  <meta name="twitter:image" content="https://renanerss.github.io/basalt/assets/showcase.png" />
+  <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("basalt:theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+  <!-- Top Bar -->
+  <div class="topbar-wrap">
+    <header class="container topbar">
+      <a class="brand-pill" href="#" aria-label="Basalt">
+        <img src="./assets/icon-192.png" alt="" width="30" height="30" />
+        <span>Basalt</span>
+        <span class="brand-ext">.cnv</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#showcase" data-i18n="nav_showcase">Interface</a>
+        <a href="#format" data-i18n="nav_format">Formato .cnv</a>
+        <a href="#shortcuts" data-i18n="nav_shortcuts">Ferramentas</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="icon-toggle" id="theme-toggle" aria-label="Alternar tema claro ou escuro" data-i18n-aria="theme_aria">
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.35 14.35A8.5 8.5 0 019.65 3.65a8.5 8.5 0 1010.7 10.7z"></path>
+          </svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 16a4 4 0 100-8 4 4 0 000 8z M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm btn-hide-xs" href="https://github.com/renanerss/basalt/releases/latest" data-i18n="nav_cta">Baixar .exe</a>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <!-- Hero Living Canvas -->
+    <section class="hero container">
+      <div class="hero-stage" id="hero-stage">
+        <svg class="hero-wires" id="hero-wires" aria-hidden="true">
+          <defs>
+            <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <polygon class="hero-wire-head" points="0 0, 9 4.5, 0 9"></polygon>
+            </marker>
+          </defs>
+          <path id="wire-note-shape" class="hero-wire-path" marker-end="url(#arrowhead)" d=""></path>
+        </svg>
+
+        <div class="hero-center">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">v0.1.0 · Open Source MIT · Windows x64</span>
+          </div>
+
+          <img class="hero-logo" src="./assets/logo-title.png" alt="Basalt — Canvas Offline" width="410" height="147" />
+
+          <h1 class="hero-title" data-i18n="hero_title">Seu quadro infinito para pensar, desenhar e organizar sem depender da nuvem.</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Notas adesivas, formas com texto, conectores, desenho à mão livre, frames e múltiplos quadros Kanban juntos em arquivos .cnv simples que pertencem a você.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/renanerss/basalt/releases/latest">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12 M7 10l5 5 5-5 M5 20h14"></path>
+              </svg>
+              <span data-i18n="hero_dl">Baixar para Windows (.exe)</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/renanerss/basalt" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 00-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .5z"></path>
+              </svg>
+              <span data-i18n="hero_gh">Código no GitHub</span>
+            </a>
+          </div>
+
+          <p class="hero-meta" data-i18n="hero_meta">Zero conta · Zero telemetria · Associação nativa de arquivos .cnv</p>
+        </div>
+
+        <div class="hero-cards-deck">
+          <div class="canvas-card card-note" id="drag-note" data-draggable>
+            <span class="card-note-tag" data-i18n="card_note_tag">Nota · N</span>
+            <p data-i18n="card_note_body">Ideias rápidas ficam salvas no disco em milissegundos, sem login.</p>
+          </div>
+
+          <div class="canvas-card card-shape" id="drag-shape" data-draggable>
+            <strong>projeto.cnv</strong>
+            <span data-i18n="card_shape_sub">JSON UTF-8 + SHA-256</span>
+          </div>
+
+          <div class="canvas-card card-kanban" id="drag-kanban" data-draggable>
+            <div class="mini-kb-head">
+              <span><i class="mini-kb-dot" aria-hidden="true"></i>Sprint v0.1</span>
+              <span>2</span>
+            </div>
+            <div class="mini-kb-item" data-i18n="card_kb_1">Múltiplos Kanbans na cena</div>
+            <div class="mini-kb-item" data-i18n="card_kb_2">Tema Claro &amp; Noturno</div>
+          </div>
+
+          <div class="canvas-card card-scribble" id="drag-scribble" data-draggable>
+            <span data-i18n="card_scribble">arraste os cartões pelo canvas!</span>
+            <svg viewBox="0 0 160 16" fill="none" aria-hidden="true">
+              <path d="M4 11 C 46 3, 108 4, 156 10" stroke="#c85a48" stroke-width="3.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </div>
+
+        <span class="hero-hint" data-i18n="hero_hint">Dica: clique e arraste os objetos ao redor da logo</span>
+      </div>
+    </section>
+
+    <!-- Real App Showcase -->
+    <section class="section container" id="showcase">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="show_eyebrow">Interface real · 60 FPS WebGL</span>
+        <h2 class="section-title" data-i18n="show_title">Tudo no mesmo plano espacial, de dia ou à noite.</h2>
+        <p class="section-desc" data-i18n="show_desc">Alterne entre o pergaminho quente para sessões diurnas e o basalto escuro de baixo brilho para trabalhar à noite, mantendo contraste legível em todas as notas e formas.</p>
+      </div>
+
+      <div class="showcase-shell">
+        <div class="showcase-bar">
+          <div class="showcase-caption">
+            <span>Projeto Basalt.cnv</span>
+            <span class="status-saved" data-i18n="show_saved">Salvo</span>
+          </div>
+
+          <div class="shot-tabs" role="tablist" aria-label="Theme preview">
+            <button type="button" role="tab" class="shot-tab" id="tab-shot-light" data-shot="light" aria-selected="true" data-i18n="show_tab_light">Modo Claro</button>
+            <button type="button" role="tab" class="shot-tab" id="tab-shot-dark" data-shot="dark" aria-selected="false" data-i18n="show_tab_dark">Modo Escuro</button>
+          </div>
+        </div>
+
+        <div class="showcase-frame">
+          <img id="img-shot-light" src="./assets/screenshots/basalt-light.png" alt="Basalt desktop editor in Light Mode showing frames, notes, shapes, connectors, and a 3-column Kanban board" width="1440" height="900" />
+          <img id="img-shot-dark" src="./assets/screenshots/basalt-dark.png" alt="Basalt desktop editor in Dark Mode showing the same mixed canvas scene" width="1440" height="900" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First & .cnv Open Format -->
+    <section class="section container" id="format">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="fmt_eyebrow">Local-First &amp; Formato Aberto</span>
+        <h2 class="section-title" data-i18n="fmt_title">Seus arquivos não ficam presos em servidores de terceiros.</h2>
+        <p class="section-desc" data-i18n="fmt_desc">Cada arquivo .cnv é um documento JSON UTF-8 validado, fácil de inspecionar, fazer backup, sincronizar na sua pasta preferida ou versionar no Git.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-swatch swatch-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3h5l5 5v11a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2z M13 3v5h5 M10 13h4 M10 17h4"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="p1_title">Um arquivo = um canvas</h3>
+            <p data-i18n="p1_desc">Dê duplo clique em qualquer .cnv no Windows Explorer ou arraste-o para a janela. Abra vários projetos lado a lado.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-swatch swatch-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 5h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2z M9.5 5v14 M14.5 5v14"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="p2_title">Kanban como objeto da cena</h3>
+            <p data-i18n="p2_desc">Posicione quantos quadros Kanban independentes quiser ao lado de diagramas, imagens de referência e anotações.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-swatch swatch-coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20l1-5L16 4a1.4 1.4 0 012 0l2 2a1.4 1.4 0 010 2L9 19z M13 7l4 4"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="p3_title">Traço fluido &amp; pressão</h3>
+            <p data-i18n="p3_desc">Caneta livre com suporte a pressão de mesa digitalizadora, tipografia manuscrita e setas ancoradas que acompanham movimentos.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-swatch swatch-lavender" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="p4_title">Gravação atômica SHA-256</h3>
+            <p data-i18n="p4_desc">Autosave nativo com verificação de integridade e cópia de recuperação automática contra conflitos externos.</p>
+          </article>
+        </div>
+
+        <div class="cnv-viewer">
+          <div class="cnv-header">
+            <div class="cnv-tabs" role="tablist" aria-label=".cnv examples">
+              <button type="button" role="tab" class="cnv-tab" data-cnv-tab="notes" aria-selected="true">note + connector</button>
+              <button type="button" role="tab" class="cnv-tab" data-cnv-tab="kanban" aria-selected="false">kanban</button>
+              <button type="button" role="tab" class="cnv-tab" data-cnv-tab="stroke" aria-selected="false">frame + stroke</button>
+            </div>
+            <button type="button" class="copy-btn" id="copy-cnv" data-i18n="copy_btn">Copiar JSON</button>
+          </div>
+          <pre class="cnv-pre"><code id="cnv-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools & Keyboard Shortcuts -->
+    <section class="section container" id="shortcuts">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="tools_eyebrow">Fluxo de Teclado</span>
+        <h2 class="section-title" data-i18n="tools_title">Trilho compacto e atalhos de uma tecla.</h2>
+        <p class="section-desc" data-i18n="tools_desc">Clique nos carimbos do trilho abaixo para explorar cada ferramenta do editor.</p>
+      </div>
+
+      <div class="tools-workspace">
+        <div class="cocoa-rail" role="tablist" aria-label="Basalt toolbar">
+          <button type="button" role="tab" class="rail-tool" data-tool="select" aria-selected="true" aria-label="Select (V)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6.5 1.5-3.4 6.7z"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="text" aria-selected="false" aria-label="Text (T)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14 M12 6v13 M9 19h6"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="note" aria-selected="false" aria-label="Note (N)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11A2.5 2.5 0 0120 6.5V14l-6 6H6.5A2.5 2.5 0 014 17.5v-11A2.5 2.5 0 016.5 4z M14 20v-4a2 2 0 012-2h4 M8 9h8 M8 13h2"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="rectangle" aria-selected="false" aria-label="Rectangle (R)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6h11A2.5 2.5 0 0120 8.5v7a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 15.5v-7A2.5 2.5 0 016.5 6z"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="ellipse" aria-selected="false" aria-label="Ellipse (O)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 6 0 11-16 0 8 6 0 1116 0z"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="connector" aria-selected="false" aria-label="Connector (A)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5 M11 5h8v8"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="pen" aria-selected="false" aria-label="Pen (P)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4a1.4 1.4 0 012 0l2 2a1.4 1.4 0 010 2L9 19z M13 7l4 4"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="kanban" aria-selected="false" aria-label="Kanban (K)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2z M9.5 5v14 M14.5 5v14"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="frame" aria-selected="false" aria-label="Frame (F)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 00-2 2v3 M15 4h3a2 2 0 012 2v3 M20 15v3a2 2 0 01-2 2h-3 M9 20H6a2 2 0 01-2-2v-3"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="image" aria-selected="false" aria-label="Image (I)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2z M4 17l5-5 4 4 3-3 4 4 M16 8h.01"></path></svg>
+          </button>
+          <button type="button" role="tab" class="rail-tool" data-tool="hand" aria-selected="false" aria-label="Hand (H)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-5a1.5 1.5 0 013 0v6-3a1.5 1.5 0 013 0v6a6 6 0 01-6 6h-2c-2 0-3-1-4-2l-4-4a1.5 1.5 0 012-2l2 2"></path></svg>
+          </button>
+        </div>
+
+        <div class="tools-detail">
+          <div class="active-tool-card">
+            <div>
+              <h3 id="tool-name">Selecionar e mover</h3>
+              <p id="tool-desc">Arraste caixas de seleção múltipla, redimensione objetos, reordene camadas e edite cores semânticas no inspetor contextual.</p>
+            </div>
+            <div class="active-key-badge">
+              <kbd id="tool-key">V</kbd>
+            </div>
+          </div>
+
+          <div class="tool-pills-grid" id="tool-pills-grid" aria-label="Single-key tool shortcuts"></div>
+
+          <div class="shortcut-columns">
+            <ul class="shortcut-list">
+              <li><span data-i18n="sc_pan">Segurar e arrastar o canvas</span><span><kbd data-i18n="sc_space">Espaço</kbd></span></li>
+              <li><span data-i18n="sc_copy">Copiar / Colar objetos ou imagens</span><span><kbd>Ctrl</kbd> + <kbd>C / V</kbd></span></li>
+              <li><span data-i18n="sc_dup">Duplicar seleção</span><span><kbd>Ctrl</kbd> + <kbd>D</kbd></span></li>
+              <li><span data-i18n="sc_undo">Desfazer / Refazer</span><span><kbd>Ctrl</kbd> + <kbd>Z / Y</kbd></span></li>
+            </ul>
+            <ul class="shortcut-list">
+              <li><span data-i18n="sc_all">Selecionar toda a cena</span><span><kbd>Ctrl</kbd> + <kbd>A</kbd></span></li>
+              <li><span data-i18n="sc_reset">Resetar zoom para 100%</span><span><kbd>Ctrl</kbd> + <kbd>0</kbd></span></li>
+              <li><span data-i18n="sc_fit">Enquadrar toda a cena</span><span><kbd>Ctrl</kbd> + <kbd>1</kbd></span></li>
+              <li><span data-i18n="sc_save">Salvar documento .cnv</span><span><kbd>Ctrl</kbd> + <kbd>S</kbd></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Open Source -->
+    <section class="section container" id="download">
+      <div class="download-grid">
+        <div class="download-card">
+          <span class="eyebrow" data-i18n="dl_eyebrow">Instalador Desktop</span>
+          <h3 data-i18n="dl_title">Baixar Basalt para Windows</h3>
+          <p data-i18n="dl_desc">Instalador autocontido para Windows 10 e Windows 11 (x64) com associação automática da extensão .cnv. Interface v0.1.0 em Português (suporte multi-idioma no roadmap).</p>
+
+          <a class="btn btn-primary" href="https://github.com/renanerss/basalt/releases/latest">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12 M7 10l5 5 5-5 M5 20h14"></path>
+            </svg>
+            <span data-i18n="dl_btn">Ir para Releases (.exe + SHA256)</span>
+          </a>
+
+          <div class="smartscreen-note" data-i18n="dl_smartscreen">
+            <strong>Nota sobre o Windows SmartScreen:</strong> como o Basalt é um projeto open source independente sem certificado comercial pago, o Windows pode exibir um aviso na primeira instalação (clique em <em>Mais informações</em> → <em>Executar assim mesmo</em>). Confira o hash em <code>SHA256SUMS.txt</code> na página da release.
+          </div>
+        </div>
+
+        <div class="oss-card">
+          <span class="eyebrow" data-i18n="oss_eyebrow">100% Código Aberto · MIT</span>
+          <h3 data-i18n="oss_title">Compile ou contribua pelo código-fonte</h3>
+          <p data-i18n="oss_desc">Construído com Electron, React, TypeScript, PixiJS e RBush, com suíte de testes unitários (Vitest) e E2E (Playwright).</p>
+
+          <pre class="cli-box"><code>git clone https://github.com/renanerss/basalt.git
+cd basalt
+npm ci &amp;&amp; npm run dev</code></pre>
+
+          <div class="oss-links">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/renanerss/basalt" target="_blank" rel="noopener" data-i18n="oss_repo">Repositório GitHub</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/renanerss/basalt/blob/main/docs/cnv-format.md" target="_blank" rel="noopener" data-i18n="oss_spec">Especificação .cnv</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/renanerss/basalt/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-i18n="oss_contrib">Guia de Contribuição</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">Basalt · Software livre sob licença MIT · Feito para durar offline.</span>
+      <div class="footer-links">
+        <a href="https://github.com/renanerss/basalt/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/renanerss/basalt/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/renanerss/basalt/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
