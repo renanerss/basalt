@@ -620,6 +620,7 @@ a {
 /* Sections */
 .section {
   padding: 52px 0;
+  scroll-margin-top: 72px;
 }
 
 .section-header {
@@ -1014,59 +1015,46 @@ kbd {
   font-size: 0.9rem;
 }
 
-/* Download & Open Source */
-.download-grid {
+/* Discreet Open Source Strip */
+.section-compact {
+  padding: 24px 0 32px;
+}
+
+.oss-strip {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.18fr 0.82fr;
   gap: 22px;
-}
-
-.download-card,
-.oss-card {
-  background: var(--panel);
-  border: 1.5px solid var(--control-border);
-  border-radius: 22px;
-  padding: 26px;
-  box-shadow: var(--shadow-md);
-}
-
-.download-card h3,
-.oss-card h3 {
-  margin: 0 0 8px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.3rem;
-  color: var(--heading);
-}
-
-.download-card p,
-.oss-card p {
-  margin: 0 0 18px;
-  color: var(--muted);
-}
-
-.smartscreen-note {
-  margin-top: 18px;
-  padding: 13px 15px;
-  border-radius: 12px;
+  align-items: center;
   background: var(--base);
-  border: 1px solid var(--line);
-  font-size: 0.86rem;
-  color: var(--muted);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
 }
 
-.smartscreen-note strong {
+.oss-strip-title {
+  margin: 0 0 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.18rem;
+  font-weight: 800;
   color: var(--heading);
+}
+
+.oss-strip-copy p {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
 .cli-box {
-  margin: 0 0 16px;
+  margin: 0;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: 13px;
   background: var(--code-bg);
   color: var(--code-ink);
   border: 1px solid var(--code-border);
   font-family: "Fira Code", monospace;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.65;
   overflow-x: auto;
 }
@@ -1074,7 +1062,287 @@ kbd {
 .oss-links {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Dedicated Final Download Section */
+.section-download {
+  padding: 44px 0 56px;
+}
+
+.download-cards-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.dl-card-installer {
+  background: var(--panel);
+  border: 2px solid #b78624;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+:root[data-theme="dark"] .dl-card-installer {
+  border-color: #9c7322;
+}
+
+.dl-card-portable {
+  background: var(--base);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.dl-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dl-badge-rec {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surf-amber-bg);
+  border: 1px solid var(--surf-amber-border);
+  color: var(--heading);
+  font-family: "Fira Code", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dl-badge-neutral {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "Fira Code", monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.dl-file-meta {
+  font-family: "Fira Code", monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.dl-card h3 {
+  margin: 0 0 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.dl-card-installer h3 {
+  font-size: 1.42rem;
+}
+
+.dl-card-portable h3 {
+  font-size: 1.18rem;
+}
+
+.dl-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.dl-card-portable p {
+  font-size: 0.92rem;
+}
+
+.dl-perks {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dl-perks li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dl-perks li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--success);
+  flex-shrink: 0;
+}
+
+.dl-card-cta {
+  margin-top: auto;
+  display: flex;
+}
+
+.btn-dl-main {
+  width: 100%;
+  padding: 14px 22px;
+  font-size: 1.04rem;
+  border-radius: 14px;
+}
+
+.btn-dl-alt {
+  width: 100%;
+  padding: 11px 18px;
+  font-size: 0.93rem;
+}
+
+.smartscreen-note {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.smartscreen-note > span {
+  flex: 1 1 480px;
+}
+
+.smartscreen-note strong {
+  color: var(--heading);
+}
+
+.sha-link {
+  font-family: "Fira Code", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--heading);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.sha-link:hover {
+  background: var(--hover);
+}
+
+/* Compact Donation Strip Below Download */
+.donate-strip {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.donate-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 240px;
+  flex: 1 1 320px;
+}
+
+.donate-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surf-coral-bg);
+  border: 1.5px solid var(--surf-coral-border);
+  color: var(--heading);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.donate-text h3 {
+  margin: 0 0 2px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.donate-text p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.donate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+}
+
+.btn-donate {
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  gap: 8px;
+}
+
+.btn-donate[data-preferred="true"] {
+  border-color: var(--control-border);
+  background: var(--surf-amber-bg);
+}
+
+.btn-donate[data-preferred="true"]:hover {
+  background: var(--hover);
+}
+
+.donate-btn-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.donate-btn-label strong {
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.donate-via {
+  font-family: "Fira Code", monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 /* Footer */
@@ -1142,7 +1410,8 @@ kbd {
   }
 
   .split-grid,
-  .download-grid {
+  .oss-strip,
+  .download-cards-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1166,6 +1435,14 @@ kbd {
 
   .btn-hide-xs {
     display: none;
+  }
+
+  .donate-buttons {
+    width: 100%;
+  }
+
+  .btn-donate {
+    flex: 1 1 140px;
   }
 }
 

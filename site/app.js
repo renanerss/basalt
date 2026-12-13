@@ -55,11 +55,26 @@
       sc_reset: "Resetar zoom para 100%",
       sc_fit: "Enquadrar toda a cena",
       sc_save: "Salvar documento .cnv",
-      dl_eyebrow: "Instalador Desktop",
-      dl_title: "Baixar Basalt para Windows",
-      dl_desc: "Instalador autocontido para Windows 10 e Windows 11 (x64) com associação automática da extensão .cnv. Interface v0.1.0 em Português (suporte multi-idioma no roadmap).",
-      dl_btn: "Ir para Releases (.exe + SHA256)",
-      dl_smartscreen: "<strong>Nota sobre o Windows SmartScreen:</strong> como o Basalt é um projeto open source independente sem certificado comercial pago, o Windows pode exibir um aviso na primeira instalação (clique em <em>Mais informações</em> → <em>Executar assim mesmo</em>). Confira o hash em <code>SHA256SUMS.txt</code> na página da release.",
+      dl_sec_eyebrow: "Download Direto · Windows 10 & 11 (x64)",
+      dl_sec_title: "Baixe o Basalt com um clique, direto para o seu PC.",
+      dl_sec_desc: "Gratuito, 100% offline e sem cadastro. Clique para iniciar o download na hora — sem etapas intermediárias.",
+      dl_inst_badge: "Recomendado",
+      dl_inst_title: "Instalador para Windows",
+      dl_inst_desc: "Instala no sistema, cria atalho no Menu Iniciar e associa automaticamente a extensão .cnv para abrir seus quadros com duplo clique.",
+      dl_perk_1: "Abre arquivos .cnv com duplo clique no Explorer",
+      dl_perk_2: "Atalho pronto no Menu Iniciar + ícone oficial",
+      dl_perk_3: "Atualização limpa e desinstalador incluso",
+      dl_inst_btn: "Baixar Instalador (.exe)",
+      dl_port_badge: "Sem instalação",
+      dl_port_title: "Versão Portátil",
+      dl_port_desc: "Prefere não instalar? Extraia o arquivo .zip em qualquer pasta ou pendrive e abra o Basalt.exe direto, sem precisar de permissão de administrador.",
+      dl_port_btn: "Baixar Portátil (.zip)",
+      dl_smartscreen: "<strong>Nota sobre o Windows SmartScreen:</strong> como o Basalt é um projeto independente sem certificado comercial pago, o Windows pode exibir um aviso na primeira abertura (clique em <em>Mais informações</em> → <em>Executar assim mesmo</em>).",
+      dl_sha_link: "Verificar SHA-256",
+      donate_title: "Gostou do Basalt? Apoie o projeto",
+      donate_desc: "Gratuito, sem anúncios e feito de forma independente. Escolha sua região para contribuir:",
+      donate_br: "Brasil",
+      donate_world: "Mundo",
       oss_eyebrow: "100% Código Aberto · MIT",
       oss_title: "Compile ou contribua pelo código-fonte",
       oss_desc: "Construído com Electron, React, TypeScript, PixiJS e RBush, com suíte de testes unitários (Vitest) e E2E (Playwright).",
@@ -121,11 +136,26 @@
       sc_reset: "Reset zoom to 100%",
       sc_fit: "Fit entire scene in view",
       sc_save: "Save .cnv document",
-      dl_eyebrow: "Desktop Installer",
-      dl_title: "Download Basalt for Windows",
-      dl_desc: "Self-contained installer for Windows 10 and Windows 11 (x64) with automatic .cnv file association. Note: v0.1.0 UI is currently in Portuguese (multi-language UI is on the roadmap).",
-      dl_btn: "Go to Releases (.exe + SHA256)",
-      dl_smartscreen: "<strong>Windows SmartScreen note:</strong> because Basalt is an independent open-source project without a paid commercial EV certificate, Windows may show a prompt on first install (click <em>More info</em> → <em>Run anyway</em>). You can verify the installer hash via <code>SHA256SUMS.txt</code> on the release page.",
+      dl_sec_eyebrow: "Direct Download · Windows 10 & 11 (x64)",
+      dl_sec_title: "Download Basalt in one click, straight to your PC.",
+      dl_sec_desc: "Free, 100% offline, and zero sign-up. Click once to start downloading immediately — no intermediate pages.",
+      dl_inst_badge: "Recommended",
+      dl_inst_title: "Windows Installer",
+      dl_inst_desc: "Installs cleanly on your system, creates a Start Menu shortcut, and registers .cnv files so boards open on double-click.",
+      dl_perk_1: "Double-click any .cnv file in Explorer to open",
+      dl_perk_2: "Start Menu shortcut + official desktop icon",
+      dl_perk_3: "Clean upgrades and uninstaller included",
+      dl_inst_btn: "Download Installer (.exe)",
+      dl_port_badge: "No installation",
+      dl_port_title: "Portable Version",
+      dl_port_desc: "Prefer not to install? Unzip anywhere or onto a USB drive and launch Basalt.exe directly — no administrator permissions required.",
+      dl_port_btn: "Download Portable (.zip)",
+      dl_smartscreen: "<strong>Windows SmartScreen note:</strong> because Basalt is an independent project without a paid commercial EV certificate, Windows may show a prompt on first launch (click <em>More info</em> → <em>Run anyway</em>).",
+      dl_sha_link: "Verify SHA-256",
+      donate_title: "Enjoying Basalt? Support the project",
+      donate_desc: "Free, ad-free, and independently crafted. Pick your region to leave a tip:",
+      donate_br: "Brazil",
+      donate_world: "World",
       oss_eyebrow: "100% Open Source · MIT",
       oss_title: "Build from source or contribute",
       oss_desc: "Built with Electron, React, TypeScript, PixiJS, and RBush, backed by Vitest unit tests and Playwright Electron E2E suites.",
@@ -350,6 +380,13 @@
       btns[k].setAttribute("aria-pressed", isMatch ? "true" : "false");
     }
 
+    var donateBtns = document.querySelectorAll("[data-donate-region]");
+    for (var d = 0; d < donateBtns.length; d++) {
+      var region = donateBtns[d].getAttribute("data-donate-region");
+      var preferred = (currentLang === "pt" && region === "br") || (currentLang === "en" && region === "world");
+      donateBtns[d].setAttribute("data-preferred", preferred ? "true" : "false");
+    }
+
     renderToolPills();
     renderToolCard();
     try {
@@ -525,6 +562,66 @@
     });
   }
 
+  // Smooth-scroll top/hero 1-click download buttons down to #download (without blocking the instant download)
+  document.querySelectorAll("[data-scroll-download]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var dlSection = document.getElementById("download");
+      if (dlSection && dlSection.scrollIntoView) {
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        dlSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+    });
+  });
+
+  // Quietly keep direct binary links & file sizes synced if a newer GitHub Release is published
+  function syncLatestReleaseAssets() {
+    if (!window.fetch) return;
+    fetch("https://api.github.com/repos/renanerss/basalt/releases?per_page=1")
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (list) {
+        if (!Array.isArray(list) || !list.length) return;
+        var rel = list[0];
+        if (!rel || !Array.isArray(rel.assets)) return;
+        var tag = rel.tag_name || "v0.1.0";
+        var exeAsset = null;
+        var zipAsset = null;
+        var shaAsset = null;
+
+        for (var i = 0; i < rel.assets.length; i++) {
+          var a = rel.assets[i];
+          if (!a || !a.name || !a.browser_download_url) continue;
+          if (/\.exe$/i.test(a.name)) exeAsset = a;
+          else if (/\.zip$/i.test(a.name)) zipAsset = a;
+          else if (/SHA256SUMS/i.test(a.name)) shaAsset = a;
+        }
+
+        if (exeAsset) {
+          document.querySelectorAll("[data-dl-installer]").forEach(function (el) {
+            el.setAttribute("href", exeAsset.browser_download_url);
+          });
+          var instMeta = document.querySelector("[data-dl-inst-meta]");
+          if (instMeta && exeAsset.size) {
+            instMeta.textContent = tag + " · .exe · " + Math.round(exeAsset.size / (1024 * 1024)) + " MB";
+          }
+        }
+        if (zipAsset) {
+          document.querySelectorAll("[data-dl-portable]").forEach(function (el) {
+            el.setAttribute("href", zipAsset.browser_download_url);
+          });
+          var portMeta = document.querySelector("[data-dl-port-meta]");
+          if (portMeta && zipAsset.size) {
+            portMeta.textContent = tag + " · .zip · " + Math.round(zipAsset.size / (1024 * 1024)) + " MB";
+          }
+        }
+        if (shaAsset) {
+          document.querySelectorAll("[data-dl-sha]").forEach(function (el) {
+            el.setAttribute("href", shaAsset.browser_download_url);
+          });
+        }
+      })
+      .catch(function () {});
+  }
+
   // Boot
   var initialTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   syncThemeIcons(initialTheme);
@@ -532,4 +629,5 @@
   renderCnvSnippet("notes");
   applyLang(detectInitialLang());
   initHeroDraggable();
+  syncLatestReleaseAssets();
 })();
