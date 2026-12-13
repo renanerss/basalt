@@ -27,6 +27,11 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Stamp asset cache-busting hash
+        run: |
+          SHORT_SHA="${GITHUB_SHA::8}"
+          sed -i -E "s|styles\.css(\?v=[^\"']+)?|styles.css?v=${SHORT_SHA}|g; s|app\.js(\?v=[^\"']+)?|app.js?v=${SHORT_SHA}|g" ./site/index.html
+
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
